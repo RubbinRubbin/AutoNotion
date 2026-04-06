@@ -16,6 +16,12 @@ if (missing.length > 0) {
 const OUTPUT_DIR = path.join(__dirname, 'output');
 const DELAY_MS = 2000; // pausa tra una pagina e l'altra
 
+// --- Svuota la cartella output prima di ogni esportazione ---
+if (fs.existsSync(OUTPUT_DIR)) {
+  fs.rmSync(OUTPUT_DIR, { recursive: true });
+}
+fs.mkdirSync(OUTPUT_DIR);
+
 // --- Recupera tutte le pagine del database (gestisce paginazione) ---
 async function getAllPages(client, databaseId) {
   const pages = [];
@@ -56,8 +62,6 @@ function makeUniqueFilename(baseTitle, seen) {
 
 // --- Main ---
 async function main() {
-  fs.mkdirSync(OUTPUT_DIR, { recursive: true });
-
   const notion = new Client({ auth: process.env.NOTION_TOKEN });
 
   console.log('Recupero pagine dal database...');
