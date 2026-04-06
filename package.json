@@ -1,0 +1,14 @@
+{
+  "name": "autonotion",
+  "version": "1.0.0",
+  "description": "Export all pages from a Notion database as PDFs at 75% scale",
+  "main": "export.js",
+  "scripts": {
+    "start": "node export.js"
+  },
+  "dependencies": {
+    "@notionhq/client": "^2.2.15",
+    "dotenv": "^16.4.5",
+    "puppeteer": "^22.8.0"
+  }
+}
